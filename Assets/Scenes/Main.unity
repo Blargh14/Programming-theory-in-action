@@ -406,7 +406,7 @@ GameObject:
   - component: {fileID: 447076603}
   - component: {fileID: 447076602}
   m_Layer: 0
-  m_Name: Iris Outline
+  m_Name: Pupil
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -493,14 +493,14 @@ RectTransform:
   m_GameObject: {fileID: 447076601}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1.325667, y: 0.6477879, z: 1.1882991}
+  m_LocalScale: {x: 0.83585566, y: 0.40844133, z: 0.74924284}
   m_ConstrainProportionsScale: 1
   m_Children: []
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 1875108279}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 3.13}
+  m_AnchoredPosition: {x: 0, y: -15.075664}
   m_SizeDelta: {x: 1, y: 1}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &472456959
@@ -1855,6 +1855,7 @@ GameObject:
   - component: {fileID: 1875108278}
   - component: {fileID: 1875108280}
   - component: {fileID: 1875108281}
+  - component: {fileID: 1875108282}
   m_Layer: 0
   m_Name: Eyeball
   m_TagString: Untagged
@@ -1933,6 +1934,7 @@ RectTransform:
   m_LocalScale: {x: 1.586, y: 1.586, z: 1.586}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 447076604}
   - {fileID: 1090580180}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -2036,6 +2038,18 @@ SpriteMask:
   m_IsCustomRangeActive: 0
   m_SpriteSortPoint: 1
   m_MaskSource: 0
+--- !u!114 &1875108282
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1875108277}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0f9eb0b23e68ab9499a7c2df6a587577, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EyeFollow
 --- !u!1 &2033155544
 GameObject:
   m_ObjectHideFlags: 0
@@ -2339,7 +2353,6 @@ SceneRoots:
   - {fileID: 519420032}
   - {fileID: 619394802}
   - {fileID: 1875108279}
-  - {fileID: 447076604}
   - {fileID: 472456961}
   - {fileID: 1173146244}
   - {fileID: 2033155547}
