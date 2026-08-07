@@ -1,3 +1,4 @@
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -5,6 +6,11 @@ public class EyeFollow : MonoBehaviour
 {
     private InputAction mouseClick;
     private InputAction mouseMove;
+    private int beamStrength = 1000;
+    private GameObject grabbedObject;
+    private Rigidbody2D grabbedObjectRB;
+    private bool hasObject = false;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -17,7 +23,41 @@ public class EyeFollow : MonoBehaviour
     {
         Ray ray = Camera.main.ScreenPointToRay(mouseMove.ReadValue<Vector2>());
         var v3 = ray.GetPoint(9.7f);
-        var direction = new Vector2(v3.x, v3.y) - new Vector2(transform.position.x, transform.position.y);
-        transform.eulerAngles = new Vector3(0,0,Vector3.Angle(direction, Vector3.left) - 90);
+        var eyeDirection = new Vector2(v3.x, v3.y) - new Vector2(transform.position.x, transform.position.y);
+        transform.eulerAngles = new Vector3(0,0,Vector3.Angle(eyeDirection, Vector3.left) - 90);
+
+
+        if (mouseClick.WasPressedThisFrame())
+        {
+            grabbedObject = GrabObject(new Vector2(v3.x, v3.y));
+            if (hasObject)
+            {
+                grabbedObjectRB = grabbedObject.GetComponent<Shape>().rb;
+                grabbedObjectRB.linearDamping = 1;
+            }
+        }
+
+        if (mouseClick.IsPressed() && hasObject)
+        {
+            var beamDirection = new Vector2(v3.x, v3.y) - new Vector2(grabbedObjectRB.position.x, grabbedObjectRB.position.y);
+            grabbedObjectRB.AddForce(beamDirection * beamStrength * Time.deltaTime, ForceMode2D.Force);
+        }
+
+        if (mouseClick.WasReleasedThisFrame() && hasObject)
+        {
+            grabbedObjectRB.linearDamping = 0;
+            hasObject = false;
+        }
+    }
+
+    GameObject GrabObject(Vector2 v2)
+    {
+        RaycastHit2D hit = Physics2D.Raycast(v2, Vector2.right, 0);
+        if (hit.rigidbody)
+        {
+            hasObject = true;
+            return hit.rigidbody.gameObject;
+        }
+        return null;
     }
 }

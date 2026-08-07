@@ -6,9 +6,7 @@ public class Shape : MonoBehaviour
     private float pointToOrtho;
     private InputAction mouseClick;
     private InputAction mouseMove;
-    private Rigidbody2D rb;
-    private int beamStrength = 1000;
-
+    public Rigidbody2D rb {get; private set; }
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -20,23 +18,7 @@ public class Shape : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (mouseClick.IsPressed())
-        {   
-            Ray ray = Camera.main.ScreenPointToRay(mouseMove.ReadValue<Vector2>());
-            var v3 = ray.GetPoint(9.7f);
-            var direction = new Vector2(v3.x, v3.y) - rb.position;
-            rb.AddForce(direction * beamStrength * Time.deltaTime, ForceMode2D.Force);
-        }
-
-        if (mouseClick.WasPressedThisFrame())
-        {
-            rb.linearDamping = 1;
-        }
-
-        if (mouseClick.WasReleasedThisFrame())
-        {
-            rb.linearDamping = 0;
-        }
+        
     }
 
     public virtual void Active()
