@@ -222,6 +222,7 @@ GameObject:
   - component: {fileID: 251921389}
   - component: {fileID: 251921392}
   - component: {fileID: 251921391}
+  - component: {fileID: 251921393}
   m_Layer: 0
   m_Name: Triangle
   m_TagString: Untagged
@@ -381,6 +382,18 @@ PolygonCollider2D:
       - {x: -0.5, y: -0.28866667}
       - {x: 0.5, y: -0.28866667}
   m_UseDelaunayMesh: 1
+--- !u!114 &251921393
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 251921388}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 687aea7c02e1ca94695b93e0454dc00d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Triangle
 --- !u!1 &472456959
 GameObject:
   m_ObjectHideFlags: 0
@@ -1117,7 +1130,7 @@ GameObject:
   - component: {fileID: 1173146243}
   - component: {fileID: 1173146242}
   m_Layer: 0
-  m_Name: Wall
+  m_Name: Wall left
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1642,7 +1655,7 @@ GameObject:
   - component: {fileID: 2033155546}
   - component: {fileID: 2033155545}
   m_Layer: 0
-  m_Name: Wall (1)
+  m_Name: Wall right
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1762,7 +1775,7 @@ Transform:
   m_GameObject: {fileID: 2033155544}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0.7071072, w: 0.7071064}
-  m_LocalPosition: {x: 9.33, y: -0.27, z: 0}
+  m_LocalPosition: {x: 9.39, y: -0.27, z: 0}
   m_LocalScale: {x: 19.1474, y: 1.0844, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
