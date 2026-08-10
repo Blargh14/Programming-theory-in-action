@@ -1,4 +1,5 @@
 using Unity.VisualScripting;
+using UnityEditor;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -11,6 +12,8 @@ public class EyeFollow : MonoBehaviour
     private Rigidbody2D grabbedObjectRB;
     private bool hasObject = false;
     private GameObject pupil;
+    private LineRenderer beam;
+    private bool hasBeam;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -18,6 +21,7 @@ public class EyeFollow : MonoBehaviour
         mouseClick = InputSystem.actions.FindAction("Click");
         mouseMove = InputSystem.actions.FindAction("Point");
         pupil = GameObject.Find("Pupil");
+        hasBeam = false;
     }
 
     // Update is called once per frame
@@ -37,7 +41,26 @@ public class EyeFollow : MonoBehaviour
                 grabbedObjectRB = grabbedObject.GetComponent<Shape>().rb;
                 grabbedObject.GetComponent<Shape>().ToggleActive();
                 grabbedObjectRB.linearDamping = 1;
+
+                hasBeam = true;
+                beam = gameObject.AddComponent<LineRenderer>();
+                beam.positionCount = 3;
+                beam.sortingOrder = 5;
+                beam.material = AssetDatabase.LoadAssetAtPath<Material>("Assets/Materials/Line.mat");
+
+                beam.startColor = new Color(0f, 0f, 0f, .7f);
+                beam.endColor = new Color(0f, 0f, 0f, .7f);;
+
+                beam.startWidth = 0.1f;
+                beam.endWidth = 0.1f;
             }
+        }
+
+        if (hasBeam)
+        {
+            beam.SetPosition(0, pupil.transform.position);
+            beam.SetPosition(1, v3);
+            beam.SetPosition(2, grabbedObjectRB.position);
         }
 
         if (mouseClick.IsPressed())
@@ -69,6 +92,9 @@ public class EyeFollow : MonoBehaviour
             grabbedObjectRB.linearDamping = 0;
             hasObject = false;
             grabbedObject.GetComponent<Shape>().ToggleActive();
+            
+            hasBeam = false;
+            Destroy(beam);
         }
     }
 
