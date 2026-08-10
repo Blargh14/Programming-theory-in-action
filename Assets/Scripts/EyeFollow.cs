@@ -10,12 +10,14 @@ public class EyeFollow : MonoBehaviour
     private GameObject grabbedObject;
     private Rigidbody2D grabbedObjectRB;
     private bool hasObject = false;
+    private GameObject pupil;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         mouseClick = InputSystem.actions.FindAction("Click");
         mouseMove = InputSystem.actions.FindAction("Point");
+        pupil = GameObject.Find("Pupil");
     }
 
     // Update is called once per frame
@@ -38,10 +40,28 @@ public class EyeFollow : MonoBehaviour
             }
         }
 
+        if (mouseClick.IsPressed())
+        {
+            if (pupil.transform.localScale.x < 1.4)
+            {
+                pupil.transform.localScale *= 1 + Time.deltaTime;
+            }
+        } else
+        {
+            if (pupil.transform.localScale.x > .83)
+            {
+                pupil.transform.localScale /= 1 + Time.deltaTime;
+            }
+        }
+
         if (mouseClick.IsPressed() && hasObject)
         {
             var beamDirection = new Vector2(v3.x, v3.y) - new Vector2(grabbedObjectRB.position.x, grabbedObjectRB.position.y);
             grabbedObjectRB.AddForce(beamDirection * beamStrength * Time.deltaTime, ForceMode2D.Force);
+            if (pupil.transform.localScale.x < 1.4)
+            {
+                pupil.transform.localScale *= 1 + Time.deltaTime;
+            }
         }
 
         if (mouseClick.WasReleasedThisFrame() && hasObject)
