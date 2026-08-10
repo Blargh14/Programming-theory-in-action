@@ -1597,6 +1597,7 @@ GameObject:
   - component: {fileID: 1427598916}
   - component: {fileID: 1427598915}
   - component: {fileID: 1427598914}
+  - component: {fileID: 1427598918}
   m_Layer: 0
   m_Name: Square
   m_TagString: Untagged
@@ -1752,6 +1753,18 @@ Transform:
   - {fileID: 474194493}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1427598918
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1427598913}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 726363b8d6108224a8cc9f7fd8778743, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Square
 --- !u!1 &1735327573
 GameObject:
   m_ObjectHideFlags: 0
@@ -2201,6 +2214,7 @@ GameObject:
   - component: {fileID: 2043661480}
   - component: {fileID: 2043661479}
   - component: {fileID: 2043661478}
+  - component: {fileID: 2043661482}
   m_Layer: 0
   m_Name: Circle
   m_TagString: Untagged
@@ -2346,6 +2360,18 @@ Transform:
   - {fileID: 1735327574}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2043661482
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2043661477}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 90579ee728d0fa34e8439dacfb6f57f5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Circle
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

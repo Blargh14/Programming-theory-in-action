@@ -48,6 +48,7 @@ public class EyeFollow : MonoBehaviour
         {
             grabbedObjectRB.linearDamping = 0;
             hasObject = false;
+            grabbedObject.GetComponent<Shape>().ToggleActive();
         }
     }
 

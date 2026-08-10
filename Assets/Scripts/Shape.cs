@@ -8,7 +8,7 @@ public class Shape : MonoBehaviour
     private InputAction mouseMove;
     public Rigidbody2D rb {get; private set; }
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    protected virtual void Start()
     {
         mouseClick = InputSystem.actions.FindAction("Click");
         mouseMove = InputSystem.actions.FindAction("Point");
