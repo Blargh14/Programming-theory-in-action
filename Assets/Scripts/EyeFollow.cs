@@ -14,6 +14,7 @@ public class EyeFollow : MonoBehaviour
     private GameObject pupil;
     private LineRenderer beam;
     private bool hasBeam;
+    private FrankensteinsCurve beamSmoother;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -53,14 +54,17 @@ public class EyeFollow : MonoBehaviour
 
                 beam.startWidth = 0.1f;
                 beam.endWidth = 0.1f;
+                beamSmoother = gameObject.AddComponent<FrankensteinsCurve>();
             }
         }
 
         if (hasBeam)
         {
+            beam.positionCount = 3;
             beam.SetPosition(0, pupil.transform.position);
             beam.SetPosition(1, v3);
             beam.SetPosition(2, grabbedObjectRB.position);
+            beamSmoother.SmoothPath();
         }
 
         if (mouseClick.IsPressed())
@@ -94,6 +98,7 @@ public class EyeFollow : MonoBehaviour
             grabbedObject.GetComponent<Shape>().ToggleActive();
             
             hasBeam = false;
+            Destroy(beamSmoother);
             Destroy(beam);
         }
     }
