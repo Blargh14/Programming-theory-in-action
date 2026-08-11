@@ -1,5 +1,3 @@
-using Unity.VisualScripting;
-using UnityEditor;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -33,7 +31,6 @@ public class EyeFollow : MonoBehaviour
         var eyeDirection = new Vector2(v3.x, v3.y) - new Vector2(transform.position.x, transform.position.y);
         transform.eulerAngles = new Vector3(0,0,Vector3.Angle(eyeDirection, Vector3.left) - 90);
 
-
         if (mouseClick.WasPressedThisFrame())
         {
             grabbedObject = GrabObject(new Vector2(v3.x, v3.y));
@@ -47,7 +44,7 @@ public class EyeFollow : MonoBehaviour
                 beam = gameObject.AddComponent<LineRenderer>();
                 beam.positionCount = 3;
                 beam.sortingOrder = 5;
-                beam.material = AssetDatabase.LoadAssetAtPath<Material>("Assets/Materials/Line.mat");
+                beam.material = Resources.Load<Material>("Materials/Line");
 
                 beam.startColor = new Color(0f, 0f, 0f, .7f);
                 beam.endColor = new Color(0f, 0f, 0f, .7f);;
